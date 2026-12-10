@@ -1,0 +1,191 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { getContent } from '../../data/content';
+const t = getContent('cs').nav;
+---
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a href="#top" class="header__brand" aria-label="Funeral Service Group — na začátek stránky">
+      <Logo variant="horizontal" tone="forest" width={188} decorative class="header__logo" />
+    </a>
+
+    <nav class="header__nav" aria-label={t.label}>
+      <ul role="list" class="header__links">
+        {t.items.map((item) => (
+          <li><a href={item.href} class="header__link">{item.label}</a></li>
+        ))}
+      </ul>
+      <Button href={t.cta.href} variant="primary" class="header__cta">{t.cta.label}</Button>
+    </nav>
+
+    <button
+      type="button"
+      class="header__toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+      data-label-open={t.menuOpen}
+      data-label-close={t.menuClose}
+    >
+      <span data-menu-label>{t.menuOpen}</span>
+      <span class="header__toggle-mark" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="menu on-dark" id="mobile-menu" data-menu hidden>
+    <div class="container menu__inner">
+      <Logo variant="horizontal" tone="ivory" width={188} decorative class="menu__logo" />
+      <nav aria-label={t.label}>
+        <ul role="list" class="menu__links">
+          {t.items.map((item) => (
+            <li><a href={item.href} class="menu__link" data-menu-link>{item.label}</a></li>
+          ))}
+          <li><a href={t.cta.href} class="menu__link" data-menu-link>{t.cta.label}</a></li>
+        </ul>
+      </nav>
+      <p class="menu__claim">Úcta k tradici.<br />Jistota pro budoucnost.</p>
+      <Logo variant="symbol" tone="ivory" width={1277} decorative class="menu__symbol" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-ivory);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  /* Functional separator only once content scrolls underneath. */
+  .header.is-scrolled { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-bronze) 35%, transparent); }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    height: var(--header-h);
+  }
+  .header__brand { display: block; padding-block: 0.5rem; margin-left: -2px; }
+  .header__brand :global(.header__logo) { width: clamp(9.5rem, 8rem + 4vw, 11.75rem); }
+
+  .header__nav { display: none; align-items: center; gap: clamp(1.5rem, 0.5rem + 2.2vw, 3rem); }
+  .header__links { display: flex; gap: clamp(1.25rem, 0.4rem + 2vw, 2.75rem); }
+  .header__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .header__link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.45rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .header__link:hover::after, .header__link[aria-current='true']::after { transform: scaleX(1); }
+  .header__nav :global(.header__cta) { min-height: 2.875rem; padding-inline: 1.4rem; }
+
+  .header__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-semibold);
+    color: var(--color-forest);
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+  .header__toggle-mark { position: relative; width: 1.25rem; height: 0.5rem; }
+  .header__toggle-mark i {
+    position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+    transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+  }
+  .header__toggle-mark i:first-child { top: 0; }
+  .header__toggle-mark i:last-child { top: calc(100% - 1.5px); }
+  .header__toggle[aria-expanded='true'] { color: var(--color-ivory); }
+  .header__toggle[aria-expanded='true'] .header__toggle-mark i:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+  .header__toggle[aria-expanded='true'] .header__toggle-mark i:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+
+  /* No-JS: toggle is useless, show links inline instead. */
+  :global(html:not(.js)) .header__toggle { display: none; }
+  :global(html:not(.js)) .header__nav { display: flex; }
+  :global(html:not(.js)) .header__links { display: none; }
+
+  @media (min-width: 60em) {
+    .header__nav { display: flex; }
+    .header__toggle { display: none; }
+    :global(html:not(.js)) .header__links { display: flex; }
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--color-forest);
+    color: var(--color-ivory);
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 700ms var(--ease-reveal);
+  }
+  .menu[hidden] { display: block; visibility: hidden; }
+  .menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; }
+  .header:has(.menu.is-open) .header__brand { visibility: hidden; }
+
+  .menu__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding-top: calc(var(--header-h) + var(--space-xl));
+    padding-bottom: var(--space-xl);
+  }
+  .menu :global(.menu__logo) {
+    position: absolute;
+    top: calc((var(--header-h) - 3rem) / 2 + 0.5rem);
+    left: var(--gutter);
+    width: clamp(9.5rem, 8rem + 4vw, 11.75rem);
+  }
+  .menu__links { display: grid; gap: 0.25rem; }
+  .menu__link {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-headline);
+    color: var(--color-ivory);
+    text-decoration: none;
+  }
+  .menu__claim {
+    position: relative;
+    z-index: 1;
+    font-size: var(--fs-body);
+    color: var(--color-sage);
+    margin-top: var(--space-2xl);
+  }
+  .menu :global(.menu__symbol) {
+    position: absolute;
+    right: -32%;
+    bottom: -12%;
+    width: 105%;
+    max-width: none;
+    opacity: 0.07;
+  }
+</style>

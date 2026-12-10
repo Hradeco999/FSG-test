@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Vision from '../components/sections/Vision.astro';
+import Principles from '../components/sections/Principles.astro';
+import Companies from '../components/sections/Companies.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import Background from '../components/sections/Background.astro';
+import ForOwners from '../components/sections/ForOwners.astro';
+import Contact from '../components/sections/Contact.astro';
+import { getContent } from '../data/content';
+const c = getContent('cs');
+---
+<BaseLayout title={c.meta.title} description={c.meta.description}>
+  <a class="skip-link" href="#obsah">{c.nav.skip}</a>
+  <Header />
+  <main id="obsah" tabindex="-1">
+    <!-- Act I — Identity -->
+    <Hero />
+    <About />
+    <!-- Act II — Understanding -->
+    <Vision />
+    <Principles />
+    <!-- Act III — Credibility -->
+    <Companies />
+    <Benefits />
+    <Background />
+    <!-- Act IV — Human dimension & conversion -->
+    <ForOwners />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

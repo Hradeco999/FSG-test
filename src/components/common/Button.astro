@@ -1,0 +1,72 @@
+---
+/**
+ * Button / link-button primitive.
+ * primary   — Forest on light surfaces
+ * inverted  — Ivory on Forest
+ * secondary — 1px outline, transparent
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'inverted' | 'secondary';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', type = 'button', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['btn', `btn--${variant}`, className]}
+  {...rest}
+><span class="btn__label"><slot /></span></Tag>
+
+<style>
+  .btn {
+    --btn-bg: var(--color-forest);
+    --btn-fg: var(--color-ivory);
+    --btn-bd: var(--color-forest);
+    --btn-bg-hover: var(--color-forest-tone);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.9rem 1.6rem 0.95rem;
+    border: 1px solid var(--btn-bd);
+    border-radius: var(--radius-control);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+
+  .btn--inverted {
+    --btn-bg: var(--color-ivory);
+    --btn-fg: var(--color-forest);
+    --btn-bd: var(--color-ivory);
+    --btn-bg-hover: var(--color-stone);
+  }
+  .btn--inverted:focus-visible { outline-color: var(--color-ivory); }
+
+  .btn--secondary {
+    --btn-bg: transparent;
+    --btn-fg: currentColor;
+    --btn-bd: currentColor;
+    --btn-bg-hover: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .btn--secondary:hover { border-color: currentColor; }
+</style>

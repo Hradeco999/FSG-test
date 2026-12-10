@@ -1,0 +1,125 @@
+---
+import SignatureElement from '../common/SignatureElement.astro';
+import Button from '../common/Button.astro';
+import { getContent } from '../../data/content';
+import heroImage from '../../assets/images/architecture-oak-house.jpg';
+const t = getContent('cs').hero;
+---
+<section class="hero surface-forest on-dark" aria-labelledby="hero-title" data-hero>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="t-monument t-lines hero__title" aria-label={t.titleText}>
+        {t.title.map((line) => <span aria-hidden="true">{line} </span>)}
+      </h1>
+      <div class="hero__foot">
+        <p class="t-lead hero__lead">{t.lead}</p>
+        <div class="hero__actions">
+          <Button href={t.primary.href} variant="inverted">{t.primary.label}</Button>
+          <a href={t.secondary.href} class="link hero__secondary">{t.secondary.label}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__art">
+    <SignatureElement
+      image={heroImage}
+      sizes="(min-width: 64em) 80vw, 150vw"
+      focus="58% 62%"
+      priority
+      class="hero__sig"
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: clamp(40rem, 88svh, 62rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__grid {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    padding-top: clamp(3rem, 1.6rem + 5vw, 7.5rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+    width: 100%;
+  }
+  .hero__title {
+    color: var(--color-ivory);
+    max-width: 9.5em;
+  }
+  /* The second sentence steps in: continuity read as a forward movement. */
+  .hero__title span:nth-child(n + 2) { padding-left: 0.62em; }
+
+  .hero__foot {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-l);
+    max-width: 30rem;
+  }
+  .hero__lead { color: var(--color-ivory); opacity: 0.88; }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-l);
+  }
+  .hero__secondary {
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    color: var(--color-ivory);
+  }
+
+  /* --- Art: monumental symbol, bleeding off the right and bottom edges --- */
+  .hero__art {
+    position: relative;
+    z-index: 1;
+    height: clamp(20rem, 104vw, 36rem);
+  }
+  /* Mobile: the central leaf is the image, centred; side leaves leave the frame. */
+  .hero__art :global(.hero__sig) {
+    position: absolute;
+    height: 137%;
+    width: auto;
+    left: 50%;
+    translate: -50% 0;
+    bottom: -30%;
+  }
+
+  @media (min-width: 64em) {
+    .hero { min-height: clamp(42rem, 90svh, 64rem); }
+    .hero__copy { width: 60%; }
+    .hero__art {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+    }
+    .hero__art :global(.hero__sig) {
+      height: auto;
+      translate: none;
+      width: min(76vw, 118rem);
+      left: auto;
+      right: max(-24vw, -30rem);
+      bottom: -14%;
+    }
+  }
+  @media (min-width: 64em) and (max-aspect-ratio: 4/3) {
+    .hero__art :global(.hero__sig) { bottom: -6%; }
+  }
+</style>

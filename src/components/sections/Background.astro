@@ -1,0 +1,49 @@
+---
+import { getContent } from '../../data/content';
+const t = getContent('cs').background;
+---
+<section class="background surface-stone" aria-labelledby="background-title">
+  <div class="container background__inner">
+    <div class="background__copy">
+      <h2 id="background-title" class="t-headline background__title">{t.title}</h2>
+      <p class="background__text">{t.text}</p>
+    </div>
+    <div class="background__partner">
+      {t.partnerLogo ? (
+        <img src={t.partnerLogo} alt={t.partnerName} class="background__logo" loading="lazy" />
+      ) : (
+        <>
+          <p class="background__name">{t.partnerName}</p>
+          <p class="t-caption">{t.partnerNote}</p>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .background { padding-block: var(--section-compact); }
+  .background__inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .background__title { color: var(--color-forest); }
+  .background__text { margin-top: var(--space-s); color: var(--color-slate); max-width: 30rem; }
+  .background__name {
+    font-family: var(--font-serif);
+    font-size: var(--fs-title);
+    line-height: 1.1;
+    color: var(--color-ink);
+  }
+  .background__logo { max-width: 16rem; max-height: 5rem; }
+
+  @media (min-width: 48em) {
+    .background__inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--grid-gap); }
+    .background__partner {
+      justify-self: end;
+      text-align: left;
+      padding-left: var(--space-xl);
+    }
+  }
+</style>

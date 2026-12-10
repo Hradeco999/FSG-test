@@ -1,0 +1,76 @@
+/* ==========================================================================
+   FSG — Typography primitives
+   Serif carries the voice; Manrope carries information.
+   ========================================================================== */
+
+.t-monument,
+.t-display,
+.t-headline,
+.t-title {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga';
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t-monument {
+  font-size: var(--fs-monument);
+  line-height: var(--lh-monument);
+  letter-spacing: var(--tracking-display);
+}
+.t-display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+}
+.t-headline {
+  font-size: var(--fs-headline);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--tracking-headline);
+}
+.t-title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+}
+
+/* Manual line breaks inside headings: each line is a block so the
+   break is authored, not left to the browser. */
+.t-lines > span { display: block; }
+
+.t-lead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--weight-regular);
+  max-width: var(--measure-lead);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.t-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+.t-body > * { margin-block: 0; }
+.t-body > * + * { margin-block-start: 1em; }
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.005em;
+}
+
+.t-caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-text-secondary);
+}

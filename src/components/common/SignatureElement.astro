@@ -1,0 +1,125 @@
+---
+/**
+ * FSG Signature Element — "Kontinuita"
+ *
+ * The original three-leaf symbol used at monumental scale as two layers:
+ *  1. echo  — a tonal Forest-on-Forest copy, slightly larger and offset:
+ *             what was (the generation before).
+ *  2. image — the same silhouette used as a mask that reveals photography:
+ *             what grows from it.
+ * Scroll links the two (the echo slowly expands, the image drifts inside
+ * its mask). Without JS or with reduced motion it is a still composition.
+ *
+ * Reusable: subpages, presentations, social posts. Only the mask file
+ * /brand/fsg-symbol-mask.svg needs to be replaced with the original vector.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  sizes?: string;
+  priority?: boolean;
+  /** object-position of the photo inside the mask */
+  focus?: string;
+  echo?: boolean;
+  tone?: 'forest' | 'ivory';
+  class?: string;
+  animate?: boolean;
+}
+
+const {
+  image,
+  alt = '',
+  sizes = '60vw',
+  priority = false,
+  focus = '50% 50%',
+  echo = true,
+  tone = 'forest',
+  class: className,
+  animate = true,
+} = Astro.props;
+---
+<figure
+  class:list={['sig', `sig--${tone}`, className]}
+  data-signature={animate ? '' : undefined}
+  style={`--sig-focus: ${focus};`}
+  aria-hidden={alt ? undefined : 'true'}
+>
+  {echo && <div class="sig__layer sig__echo" />}
+  <div class="sig__layer sig__image">
+    {image ? (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1600, 2000]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        class="sig__img"
+      />
+    ) : (
+      <div class="sig__fill" />
+    )}
+  </div>
+</figure>
+
+<style>
+  .sig {
+    --sig-p: 0; /* 0 → 1 scroll progress, set by signature.ts */
+    --sig-mask: url('/brand/fsg-symbol-mask.svg');
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1277 / 1038;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .sig__layer {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--sig-mask) center / contain no-repeat;
+    mask: var(--sig-mask) center / contain no-repeat;
+  }
+  .sig__echo {
+    background: var(--color-forest-tone);
+    /* The echo: the same symbol, one generation earlier — larger, behind, offset. */
+    transform-origin: 40% 100%;
+    transform: translate(-27%, -9%) scale(calc(1.32 + var(--sig-p) * 0.08));
+  }
+  .sig--ivory .sig__echo { background: var(--color-stone); }
+
+  .sig__image { overflow: hidden; background: var(--color-forest-tone-2); }
+  .sig__image :global(picture),
+  .sig__image :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+  .sig__image :global(img) {
+    object-fit: cover;
+    object-position: var(--sig-focus);
+    transform: scale(1.12) translateY(calc((var(--sig-p) - 0.5) * -5%));
+    will-change: transform;
+  }
+  .sig__fill { position: absolute; inset: 0; background: var(--color-forest-tone-2); }
+
+  /* Entrance — one calm, singular moment. Content around it never waits. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .sig[data-signature] .sig__image {
+      animation: sig-grow 1.8s var(--ease-reveal) 0.15s both;
+    }
+    :global(.js) .sig[data-signature] .sig__echo {
+      animation: sig-echo 2.2s var(--ease-out) both;
+    }
+  }
+  @keyframes sig-grow {
+    from { opacity: 0; transform: scale(0.94); transform-origin: 50% 100%; }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sig-echo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>

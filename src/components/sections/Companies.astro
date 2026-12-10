@@ -1,0 +1,96 @@
+---
+import { companies } from '../../data/companies';
+import { getContent } from '../../data/content';
+const t = getContent('cs').companies;
+---
+<section id="spolecnosti" class="companies surface-ivory" aria-labelledby="companies-title">
+  <div class="container">
+    <div class="companies__head">
+      <h2 id="companies-title" class="t-display companies__title">{t.title}</h2>
+      <p class="t-lead companies__lead">{t.lead}</p>
+    </div>
+
+    <ul role="list" class="companies__list">
+      {companies.map((c) => (
+        <li class:list={['company', `company--${c.tone}`]}>
+          <div class="company__plate">
+            {c.logo ? (
+              <img src={c.logo} alt={c.name} class="company__logo" loading="lazy" />
+            ) : (
+              <span class="company__wordmark" aria-hidden="true">{c.name}</span>
+            )}
+            {c.placeholder && <span class="company__note">{t.placeholderNote}</span>}
+          </div>
+          <div class="company__info">
+            <h3 class="t-title company__name">{c.name}</h3>
+            <p class="company__desc">{c.description}</p>
+            {c.region && <p class="company__region">{c.region}</p>}
+            {c.url && (
+              <a class="link company__link" href={c.url} rel="noopener" target="_blank">
+                {t.visitLabel}<span class="visually-hidden"> {c.name} (otevře se v novém okně)</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .companies { padding-block: var(--section-regular); }
+  .companies__head { display: grid; gap: var(--space-m); }
+  .companies__title { color: var(--color-forest); }
+  .companies__lead { color: var(--color-slate); }
+
+  .companies__list {
+    margin-top: var(--space-2xl);
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .company__plate {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-xl);
+    overflow: hidden;
+  }
+  .company--forest .company__plate { background: var(--color-forest); color: var(--color-ivory); }
+  .company--stone .company__plate { background: var(--color-stone); color: var(--color-forest); }
+  .company--sage .company__plate { background: var(--color-sage); color: var(--color-forest); }
+
+  .company__wordmark {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    letter-spacing: var(--tracking-headline);
+    line-height: 1;
+  }
+  .company__logo { max-width: 62%; max-height: 38%; object-fit: contain; }
+  .company__note {
+    position: absolute;
+    left: var(--space-m);
+    bottom: var(--space-s);
+    font-size: 0.8125rem;
+  }
+  .company__info { padding-top: var(--space-m); max-width: 26rem; }
+  .company__name { color: var(--color-ink); }
+  .company__desc { margin-top: var(--space-xs); color: var(--color-slate); font-size: 1rem; line-height: 1.6; }
+  .company__region { margin-top: var(--space-xs); font-size: var(--fs-label); font-weight: var(--weight-semibold); }
+  .company__link { display: inline-block; margin-top: var(--space-s); font-weight: var(--weight-medium); padding-block: 0.4rem; }
+
+  @media (min-width: 48em) {
+    .companies__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: var(--grid-gap);
+    }
+    .companies__lead { justify-self: end; max-width: 24rem; }
+    .companies__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .company__plate { aspect-ratio: 4 / 5; }
+  }
+  @media (min-width: 64em) {
+    /* Middle plate drops: reads as a portfolio spread, not a card row. */
+    .company:nth-child(3n + 2) { margin-top: var(--space-2xl); }
+  }
+</style>

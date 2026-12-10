@@ -1,0 +1,32 @@
+---
+/**
+ * FSG logo. Uses the working vector trace of the provisional V1 logo
+ * (see ASSETS.md). Never redraw or distort — swap files in /public/logos only.
+ *
+ * Working minimum size (not an approved rule): horizontal logo 120 px wide
+ * on screen; symbol 20 px. Clear space = symbol height (manual p. 04).
+ */
+interface Props {
+  variant?: 'horizontal' | 'symbol';
+  tone?: 'forest' | 'ivory';
+  width?: number;
+  class?: string;
+  decorative?: boolean;
+}
+const { variant = 'horizontal', tone = 'forest', width, class: className, decorative = false } = Astro.props;
+const ratio = variant === 'horizontal' ? 4260 / 1126 : 1277 / 1038;
+const w = width ?? (variant === 'horizontal' ? 176 : 40);
+const h = Math.round(w / ratio);
+const src = `/logos/fsg-${variant === 'horizontal' ? 'logo-horizontal' : 'symbol'}-${tone}.svg`;
+---
+<img
+  src={src}
+  width={w}
+  height={h}
+  alt={decorative ? '' : 'Funeral Service Group'}
+  class:list={['logo', className]}
+  decoding="async"
+/>
+<style>
+  .logo { width: var(--logo-w, auto); height: auto; }
+</style>

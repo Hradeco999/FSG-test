@@ -1,0 +1,20 @@
+---
+// Fallback destination for the contact form when JavaScript is unavailable.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import Button from '../components/common/Button.astro';
+---
+<BaseLayout title="Děkujeme — Funeral Service Group" description="Vaši zprávu jsme přijali." noindex>
+  <Header />
+  <main id="obsah" class="thanks container">
+    <h1 class="t-display">Děkujeme.</h1>
+    <p class="t-lead">Zprávu jsme přijali a ozveme se vám.</p>
+    <Button href="/" variant="primary">Zpět na úvodní stránku</Button>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .thanks { display: grid; gap: var(--space-l); justify-items: start; padding-block: var(--section-grand); }
+  .thanks h1 { color: var(--color-forest); }
+</style>

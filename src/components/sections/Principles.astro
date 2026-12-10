@@ -1,0 +1,66 @@
+---
+import { getContent } from '../../data/content';
+const t = getContent('cs').principles;
+---
+<section class="principles surface-stone" aria-labelledby="principles-title">
+  <div class="container">
+    <h2 id="principles-title" class="t-headline principles__title">{t.title}</h2>
+    <dl class="principles__list">
+      {t.items.map((item) => (
+        <div class="principles__item">
+          <dt class="principles__term">{item.title}</dt>
+          <dd class="principles__text">{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .principles {
+    padding-block: var(--section-regular) calc(var(--section-regular) * 0.85);
+  }
+  .principles__title {
+    color: var(--color-forest);
+    max-width: 13em;
+  }
+  /* Mobile: one continuous manifesto with run-in heads — not four stacked cards. */
+  .principles__list {
+    margin-top: var(--space-xl);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    max-width: var(--measure);
+  }
+  .principles__item + .principles__item { margin-top: var(--space-m); }
+  .principles__term, .principles__text { display: inline; }
+  .principles__term {
+    font-family: var(--font-serif);
+    font-size: 1.3em;
+    line-height: 1;
+    color: var(--color-forest);
+  }
+  .principles__term::after { content: '.'; }
+  .principles__text { color: var(--color-slate); margin-left: 0.3em; }
+
+  @media (min-width: 48em) {
+    .principles__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl) var(--grid-gap);
+      max-width: none;
+      margin-top: var(--space-2xl);
+    }
+    .principles__item + .principles__item { margin-top: 0; }
+    .principles__term, .principles__text { display: block; }
+    .principles__term { font-size: var(--fs-title); line-height: var(--lh-title); }
+    .principles__term::after { content: none; }
+    .principles__text { margin: var(--space-s) 0 0; max-width: 22rem; }
+  }
+  @media (min-width: 64em) {
+    .principles__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Titles share one optical baseline row so wrapped titles don't break the line of text. */
+    .principles__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+    .principles__list { row-gap: 0; }
+    .principles__term { align-self: end; }
+  }
+</style>

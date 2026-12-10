@@ -1,0 +1,34 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Only production with a confirmed domain should be indexable.
+# Set PUBLIC_INDEXABLE = "true" (and SITE_URL) in the production context once the domain is approved.
+[context.production.environment]
+  PUBLIC_INDEXABLE = "false"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Deploy previews and branch deploys must never be indexed.
+[context.deploy-preview.environment]
+  PUBLIC_INDEXABLE = "false"
+[context.branch-deploy.environment]
+  PUBLIC_INDEXABLE = "false"

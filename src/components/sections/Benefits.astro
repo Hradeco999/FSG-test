@@ -1,0 +1,72 @@
+---
+import { getContent } from '../../data/content';
+const t = getContent('cs').benefits;
+---
+<section class="benefits surface-ivory" aria-labelledby="benefits-title">
+  <div class="container grid benefits__grid">
+    <div class="benefits__head">
+      <h2 id="benefits-title" class="t-headline t-lines benefits__title">
+        {t.title.map((l) => <span>{l} </span>)}
+      </h2>
+    </div>
+    <div class="benefits__body">
+      <p class="benefits__question">{t.question}</p>
+      <dl class="benefits__list">
+        {t.items.map((item) => (
+          <div class="benefits__item">
+            <dt class="benefits__term">{item.title}</dt>
+            <dd class="benefits__text">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="t-caption benefits__note">{t.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    padding-top: calc(var(--section-regular) * 0.6);
+    padding-bottom: var(--section-regular);
+  }
+  .benefits__grid { row-gap: var(--space-xl); }
+  .benefits__head, .benefits__body { grid-column: 1 / -1; }
+  .benefits__title { color: var(--color-forest); }
+  .benefits__question {
+    font-family: var(--font-serif);
+    font-size: var(--fs-title);
+    line-height: 1.3;
+    color: var(--color-ink);
+    max-width: 20em;
+  }
+  .benefits__list {
+    margin-top: var(--space-xl);
+    display: grid;
+    gap: var(--space-l) var(--grid-gap);
+  }
+  .benefits__item {
+    padding-top: var(--space-s);
+    border-top: 1px solid color-mix(in srgb, var(--color-bronze) 45%, transparent);
+  }
+  .benefits__term {
+    font-weight: var(--weight-semibold);
+    color: var(--color-forest);
+    font-size: 1rem;
+  }
+  .benefits__text {
+    margin-top: 0.35rem;
+    color: var(--color-slate);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .benefits__note { margin-top: var(--space-xl); }
+
+  @media (min-width: 48em) {
+    .benefits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64em) {
+    .benefits__head { grid-column: 1 / span 4; }
+    .benefits__title { position: sticky; top: calc(var(--header-h) + var(--space-xl)); }
+    .benefits__body { grid-column: 6 / -1; }
+  }
+</style>
