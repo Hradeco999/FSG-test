@@ -7,56 +7,67 @@ const year = new Date().getFullYear();
 const legal = site.legal;
 const hasLegal = Boolean(legal.entityName || legal.companyId || legal.registeredOffice);
 ---
-<footer class="footer surface-stone">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <Logo variant="horizontal" tone="forest" width={208} />
+<!-- Continues the Forest surface of the contact section: one closing brand moment. -->
+<footer class="footer surface-forest on-dark">
+  <div class="container">
+    <div class="footer__mark">
+      <Logo variant="horizontal" tone="ivory" width={704} class="footer__logo" />
+    </div>
+
+    <div class="footer__inner">
       <p class="footer__claim">{c.footer.claim}</p>
+
+      <nav class="footer__nav" aria-label={c.footer.navLabel}>
+        <ul role="list">
+          {c.nav.items.map((i) => <li><a class="link-quiet" href={i.href}>{i.label}</a></li>)}
+          <li><a class="link-quiet" href={c.nav.cta.href}>{c.nav.cta.label}</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__legal">
+        {hasLegal ? (
+          <address>
+            {legal.entityName && <span>{legal.entityName}</span>}
+            {legal.companyId && <span>IČO {legal.companyId}</span>}
+            {legal.registeredOffice && <span>{legal.registeredOffice}</span>}
+          </address>
+        ) : (
+          <p class="footer__pending">{c.footer.legalPending}</p>
+        )}
+      </div>
     </div>
 
-    <nav class="footer__nav" aria-label={c.footer.navLabel}>
-      <ul role="list">
-        {c.nav.items.map((i) => <li><a class="link-quiet" href={i.href}>{i.label}</a></li>)}
-        <li><a class="link-quiet" href={c.nav.cta.href}>{c.nav.cta.label}</a></li>
-      </ul>
-    </nav>
-
-    <div class="footer__legal">
-      {hasLegal ? (
-        <address>
-          {legal.entityName && <span>{legal.entityName}</span>}
-          {legal.companyId && <span>IČO {legal.companyId}</span>}
-          {legal.registeredOffice && <span>{legal.registeredOffice}</span>}
-        </address>
-      ) : (
-        <p class="footer__pending">{c.footer.legalPending}</p>
-      )}
+    <div class="footer__base">
+      <p>© {year} {c.footer.rights}</p>
+      <a class="link-quiet" href="#top">{c.footer.backToTop}</a>
     </div>
-  </div>
-
-  <div class="container footer__base">
-    <p>© {year} {c.footer.rights}</p>
-    <a class="link-quiet" href="#top">{c.footer.backToTop}</a>
   </div>
 </footer>
 
 <style>
-  .footer { padding-top: var(--space-2xl); font-size: var(--fs-label); line-height: var(--lh-caption); }
+  .footer { font-size: var(--fs-label); line-height: var(--lh-caption); }
+  .footer__mark {
+    padding-block: var(--section-regular) var(--space-2xl);
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 30%, transparent);
+  }
+  /* Large logotype. Capped at ~2× the size of the raster it was traced from;
+     with the original vectors this can run the full container width (max-width: none). */
+  .footer__mark :global(.footer__logo) { width: 100%; max-width: 44rem; height: auto; }
+
   .footer__inner {
     display: grid;
     gap: var(--space-xl);
     padding-bottom: var(--space-2xl);
   }
-  .footer__brand :global(.logo) { width: clamp(10.5rem, 9rem + 3vw, 13rem); }
   .footer__claim {
-    margin-top: var(--space-m);
     font-family: var(--font-serif);
-    font-size: 1.125rem;
-    line-height: 1.4;
-    color: var(--color-slate);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    color: var(--color-ivory);
+    max-width: 16em;
   }
-  .footer__nav ul { display: grid; gap: 0.35rem; }
-  .footer__pending, .footer__legal address { color: var(--color-slate); max-width: 22rem; font-style: normal; }
+  .footer__nav ul { display: grid; gap: 0.2rem; }
+  .footer__pending, .footer__legal address { color: var(--color-sage); max-width: 22rem; font-style: normal; }
   .footer__legal address { display: grid; gap: 0.2rem; }
 
   .footer__base {
@@ -64,31 +75,23 @@ const hasLegal = Boolean(legal.entityName || legal.companyId || legal.registered
     justify-content: space-between;
     gap: var(--space-m);
     padding-block: var(--space-m) var(--space-l);
-    color: var(--color-slate);
-    position: relative;
-  }
-  /* Functional 1px bronze rule (manual p. 07) separating legal base line */
-  .footer__base::before {
-    content: '';
-    position: absolute;
-    top: 0; left: var(--gutter); right: var(--gutter);
-    height: 1px;
-    background: color-mix(in srgb, var(--color-bronze) 45%, transparent);
+    color: var(--color-sage);
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 30%, transparent);
   }
 
   .link-quiet {
     display: inline-block;
-    padding-block: 0.3rem;
-    color: var(--color-ink);
+    padding-block: 0.45rem;
+    color: var(--color-ivory);
     font-weight: var(--weight-medium);
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size var(--dur-slow) var(--ease-out);
+    transition: background-size var(--dur-base) var(--ease-out);
   }
   .link-quiet:hover { background-size: 100% 1px; }
-  .footer__base .link-quiet { color: var(--color-slate); }
+  .footer__base .link-quiet { color: var(--color-sage); }
 
   @media (min-width: 48em) {
-    .footer__inner { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; }
+    .footer__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); align-items: start; }
   }
 </style>

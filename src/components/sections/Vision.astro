@@ -12,13 +12,15 @@ const t = getContent('cs').vision;
           src={image}
           alt={t.imageAlt}
           formats={['avif', 'webp']}
-          widths={[600, 900, 1200, 1600]}
-          sizes="(min-width: 64em) 58vw, 100vw"
+          widths={[600, 900, 1200, 1600, 2000]}
+          sizes="(min-width: 64em) 72vw, 100vw"
           class="vision__img"
         />
       </div>
     </figure>
-    <div class="vision__copy">
+    <!-- The text block is the first piece of the Forest surface that follows:
+         it grows out of the Principles section below the photograph. -->
+    <div class="vision__copy surface-forest on-dark">
       <h2 id="vision-title" class="t-headline vision__title">{t.title}</h2>
       <div class="t-body vision__body">
         {t.body.map((p) => <p>{p}</p>)}
@@ -28,11 +30,8 @@ const t = getContent('cs').vision;
 </section>
 
 <style>
-  .vision { padding-bottom: var(--section-regular); }
-  .vision__grid {
-    display: grid;
-    gap: var(--space-xl);
-  }
+  .vision { padding-top: var(--section-regular); }
+  .vision__grid { display: grid; }
   .vision__figure { margin: 0; }
   .vision__frame {
     position: relative;
@@ -44,44 +43,54 @@ const t = getContent('cs').vision;
   .vision__frame :global(img) {
     object-fit: cover;
     /* Crop: the oak trunk and the floating roof — growth and shelter */
-    object-position: 80% 40%;
+    object-position: 74% 40%;
   }
   .vision__copy {
-    padding-inline: var(--gutter);
+    position: relative;
+    z-index: 1;
+    /* Mobile: the block rises over the photo's lower edge across the full width. */
+    margin: calc(var(--space-2xl) * -1) 0 0;
+    padding: var(--space-xl) var(--gutter);
   }
-  .vision__title { color: var(--color-forest); }
-  .vision__body { margin-top: var(--space-l); color: var(--color-slate); }
-  .vision__body p:first-child { color: var(--color-ink); font-size: var(--fs-lead); line-height: var(--lh-lead); }
+  .vision__title { color: var(--color-ivory); }
+  .vision__body { margin-top: var(--space-l); color: color-mix(in srgb, var(--color-ivory) 82%, var(--color-forest)); }
+  .vision__body p:first-child { color: var(--color-ivory); font-size: var(--fs-lead); line-height: var(--lh-lead); }
 
   @media (min-width: 48em) {
-    .vision__frame { aspect-ratio: 4 / 3; }
+    .vision__frame { aspect-ratio: 3 / 2; }
+    .vision__figure { margin-right: 22%; }
+    .vision__copy { margin-left: 34%; padding: var(--space-2xl) var(--gutter) var(--space-xl) var(--space-xl); }
   }
   @media (min-width: 64em) {
+    /* Photograph 8/12, bleeding to the left edge; text block 5/12 overlaps its lower right corner
+       and stands on the Forest surface of the next section. */
+    /* Row 2 is one controlled step: the block reaches exactly that far below the photo. */
     .vision__grid {
-      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-      align-items: end;
-      gap: 0;
-      max-width: calc(var(--container-wide));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto clamp(4rem, 7vw, 7.5rem);
+      padding-right: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
     }
-    /* Photo bleeds to the left viewport edge, larger than any content image. */
-    .vision__frame { aspect-ratio: 5 / 6; max-height: 58rem; }
+    .vision__figure { grid-column: 1 / 10; grid-row: 1; margin-right: 0; }
+    .vision__frame { aspect-ratio: 3 / 2; max-height: 60rem; }
     .vision__copy {
-      padding-left: clamp(3rem, 1rem + 5vw, 8rem);
-      padding-right: var(--gutter);
-      padding-bottom: clamp(1rem, 3vw, 4rem);
-      max-width: 40rem;
+      grid-column: 8 / 13;
+      grid-row: 1 / 3;
+      align-self: end;
+      margin: 0;
+      padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
     }
+    .vision__body { max-width: 30rem; }
   }
 
   /* Editorial image reveal: the frame opens like a shutter, the photo settles. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) [data-reveal] .vision__frame {
       clip-path: inset(0 100% 0 0);
-      transition: clip-path var(--dur-reveal) var(--ease-reveal);
+      transition: clip-path 1200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     :global(.js) [data-reveal] .vision__frame :global(img) {
-      transform: scale(1.12);
-      transition: transform 2200ms var(--ease-out);
+      transform: scale(1.08);
+      transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     :global(.js) [data-reveal].is-revealed .vision__frame { clip-path: inset(0 0 0 0); }
     :global(.js) [data-reveal].is-revealed .vision__frame :global(img) { transform: scale(1); }

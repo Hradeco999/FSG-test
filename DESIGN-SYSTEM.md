@@ -7,12 +7,15 @@ Vychází z FSG Brand Guidelines v1.0 (návrh). Všechny hodnoty jsou centráln�
 **Quiet confidence. Editorial design. Institutional trust.**
 Jeden motiv — originální symbol tří listů — nese celý vizuální příběh. Neexistují dekorace, které by symbol nahrazovaly; zbytek práce dělá typografie, měřítko a fotografie.
 
-Dramaturgie stránky: dva tmavé vrcholy (Hero, Pro majitele) a mezi nimi světlý editorial (Ivory) přerušovaný dvěma klidnými Stone plochami (Principy, Zázemí).
+Dramaturgie stránky (po refinementu 10. 12. 2026): zelená je nosná plocha a udává rytmus — tmavý vstup, tmavý střed, tmavé zakončení; mezi nimi světlý editorial.
 
 ```
-Ivory header → FOREST HERO → Ivory: Co je FSG → Ivory: Vize (foto) → Stone: Principy
-→ Ivory: Společnosti → Ivory: Výhody → Stone: Zázemí → FOREST PRO MAJITELE → Ivory: Kontakt → Stone footer
+Ivory header → FOREST HERO → Ivory: Co je FSG → Ivory: Vize (foto 8/12, zelený blok přerůstá do…)
+→ FOREST: Principy → Ivory: Společnosti → Ivory: Výhody → FOREST pás: Zázemí
+→ Ivory: Pro majitele (portrét 5/12 + text 7/12) → FOREST: Kontakt + patička (jedna plocha)
 ```
+
+Vazby mezi sekcemi: textový blok Vize stojí na zelené ploše Principů (jedna plocha, dvě sekce); kontakt a patička sdílejí jednu zelenou plochu, oddělenou jen funkční 1px linkou.
 
 ## Signature element
 
@@ -21,7 +24,7 @@ Ivory header → FOREST HERO → Ivory: Co je FSG → Ivory: Vize (foto) → Sto
 - Originální symbol v monumentálním měřítku, přesahuje pravý a spodní okraj viewportu.
 - **Dvě vrstvy:** *ozvěna* — tentýž symbol, větší, posunutý, tónově Forest-on-Forest (to, co bylo); *obraz* — silueta symbolu jako maska, v níž je fotografie (to, co z toho vyrůstá).
 - **Pohyb:** jediný vstupní moment (obraz vyroste z 94 %, ozvěna se objeví) a jemná vazba na scroll v rámci hero: ozvěna se pomalu zvětšuje, fotografie se v masce posouvá. Bez JS / s `prefers-reduced-motion` je to statická kompozice.
-- **Druhé použití:** v sekci Pro majitele jako tichý tónový symbol za textem — vizuální návrat k hero. V mobilním menu jako tónový výřez.
+- **Použití na stránce (max. 3):** 1) hero, 2) velkoformátový logotyp v patičce (zatím max. 704 px — trasa z rastru by při větším zvětšení ukázala nepřesnosti; s originálním vektorem lze `max-width` zrušit), 3) tónový výřez v mobilním menu. Tónová ozvěna v Pro majitele byla odstraněna (sekce je nyní světlá a symbol by se stal watermarkem).
 - **Mimo web:** vrstvy jsou jen CSS maska + plocha → stejný princip lze použít na sociální sítě (symbol-okno s fotografií), titulní slidy prezentací, obálky dokumentů. OG obrázek (`public/og-image.png`) už pracuje s tónovým výřezem.
 - Výměna za originální vektor: nahradit `src/assets/brand/fsg-symbol.svg` a spustit `npm run brand`.
 
@@ -89,7 +92,7 @@ Zalomení klíčových nadpisů je autorské (`.t-lines` — každý řádek je 
 | Editorial reveal | Vize | clip-path „závěrka“ zleva doprava + doznění měřítka fotky |
 | For Owners transition | Pro majitele | portrét vyjede zdola jako opona |
 
-Easing `--ease-reveal` cubic-bezier(.77,0,.18,1), `--ease-out` (.22,.61,.36,1). Text se nikdy neanimuje; obsah je vždy hned čitelný.
+Reveal Vize 1200 ms a portrétu 1300 ms s easingem cubic-bezier(0.22, 1, 0.36, 1); hover 160–240 ms; menu `--ease-reveal`. Text se nikdy neanimuje; obsah je vždy hned čitelný.
 **GSAP nebyl použit** — tři momenty pokryje CSS + ~1 kB JS a nepřidávají se tak desítky kB do bundlu.
 
 ## Přístupnost
@@ -109,5 +112,8 @@ Skip link, jeden H1, sémantické `dl` pro principy a výhody, viditelné focus 
 | Fade-in-up na všem, custom cursor, loader | ne; 3 autorské momenty |
 | Opakující se layout | každá sekce má vlastní kompozici: asymetrický odstup (Co je FSG), full-bleed foto + text u spodní hrany (Vize), 4 sloupce / run-in manifest na mobilu (Principy), portfolio plochy (Společnosti), sticky nadpis + definice (Výhody), kompaktní pruh (Zázemí), split s full-bleed portrétem (Pro majitele), sticky nadpis + formulář (Kontakt) |
 | Slovo v jiné barvě v nadpisu | ne |
+| Tečky na konci nadpisů | odstraněny; tečky zůstávají jen v brandovém claimu |
+| Jednopísmenné předložky a spojky na konci řádku | ošetřeno automaticky (`typeset()` v `src/data/content.ts`, nezlomitelná mezera) |
+| Vymyšlené barvy značek společností | odstraněny; jednotné Stone pole pro logo |
 
 Zbývající slabiny: viz CONTENT-REVIEW.md a ASSETS.md (ilustrační fotky, placeholder společností a HardWood loga snižují dojem hotové prezentace — to vyřeší jen skutečné podklady).

@@ -43,7 +43,7 @@ const cs = {
 
   about: {
     // working
-    title: ['Skupina,', 'nikoliv fond.'],
+    title: ['Skupina,', 'nikoliv fond'],
     lead: 'Funeral Service Group sdružuje pohřební společnosti, které chtějí ve své práci pokračovat i v dalších desetiletích.',
     body: [
       'Do oboru nevstupujeme na několik let a nehledáme rychlý výnos. Zajímá nás, jak dobrá pohřební služba funguje dnes a co je potřeba, aby fungovala stejně dobře i za dvacet let.',
@@ -53,10 +53,10 @@ const cs = {
 
   vision: {
     // working [K]
-    title: 'Dlouhodobá vize.',
+    title: 'Dlouhodobá vize',
     body: [
       'Důvěra se v pohřebnictví buduje po generace. Řada rodinných společností dnes stojí před otázkou, kdo a jak bude jejich práci rozvíjet dál.',
-      'FSG vzniká, aby na tuto otázku nabídla klidnou odpověď: skupinu, která bude za deset let stejně čitelná jako dnes. S jasnými hodnotami, odpovědným vedením a úctou k práci, kterou předchozí generace odvedly.',
+      'FSG vzniká jako odpověď na tuto otázku: skupina s jasnými hodnotami a odpovědným vedením, která si váží práce předchozích generací.',
     ],
     imageAlt:
       'Moderní dům z betonu a skla pod korunou starého dubu, interiér prosvětlený večerním sluncem.',
@@ -64,7 +64,7 @@ const cs = {
 
   principles: {
     // working
-    title: 'Principy, na kterých stavíme.',
+    title: ['Principy,', 'na kterých stavíme'],
     items: [
       {
         title: 'Respekt k tradici',
@@ -87,7 +87,7 @@ const cs = {
 
   companies: {
     // working
-    title: 'Naše společnosti.',
+    title: 'Naše společnosti',
     lead: 'Každá ze značek skupiny má vlastní historii, tým a místo, kde ji lidé znají.',
     placeholderNote: 'Logo a údaje doplníme',
     visitLabel: 'Web společnosti',
@@ -95,12 +95,12 @@ const cs = {
 
   benefits: {
     // working [K] — not guarantees, not an offer
-    title: ['Silnější', 'díky spojení.'],
+    title: ['Silnější', 'díky spojení'],
     question: 'Co může spojení se skupinou znamenat pro vaši společnost?',
     items: [
       {
         title: 'Klid pro další roky',
-        text: 'Větší celek snáze unese výkyvy trhu, legislativy i provozu, které jedna firma nese sama.',
+        text: 'Větší celek snáze unese výkyvy trhu, legislativy i provozu, které by jedna firma nesla sama.',
       },
       {
         title: 'Zkušenosti z praxe',
@@ -128,7 +128,7 @@ const cs = {
 
   background: {
     // working [K] — relationship to HardWood Investments must be confirmed
-    title: 'Stabilní zázemí.',
+    title: 'Stabilní zázemí',
     text: 'Skupina se opírá o zázemí společnosti HardWood Investments. Díky tomu může plánovat v dlouhém horizontu a jednat jako stabilní partner.',
     partnerName: 'HardWood Investments',
     partnerLogo: null as string | null,
@@ -137,7 +137,7 @@ const cs = {
 
   owners: {
     // working — main conversion section
-    title: ['Budoucnost toho,', 'co jste vybudovali.'],
+    title: ['Budoucnost toho,', 'co jste vybudovali'],
     lead: 'Pokud přemýšlíte, jak bude vaše společnost fungovat za deset let, kdo ji povede a co z ní zůstane, rádi si o tom s vámi promluvíme.',
     questions: [
       'Kdo převezme vedení, až se rozhodnete ustoupit?',
@@ -153,8 +153,8 @@ const cs = {
 
   contact: {
     // working
-    title: 'Začněme rozhovorem.',
-    lead: 'Napište nám pár řádků. Ozveme se a domluvíme si osobní setkání nebo telefonát v termínu, který vám bude vyhovovat.',
+    title: ['Začněme', 'rozhovorem'],
+    lead: 'Napište nám pár řádků. Ozveme se a domluvíme osobní setkání nebo telefonát v termínu, který vám vyhovuje.',
     form: {
       name: 'Jméno a příjmení',
       email: 'E-mail',
@@ -192,6 +192,28 @@ export type Content = typeof cs;
 
 const dictionaries: Partial<Record<Locale, Content>> = { cs };
 
+/**
+ * Czech typesetting: bind one-letter prepositions and conjunctions (k, s, v, z, o, u, a, i)
+ * to the following word with a no-break space, so they never end a line.
+ */
+const ONE_LETTER = /(^|[\s(„])([AaIiKkOoSsUuVvZz])\s+/g;
+export function typeset(text: string): string {
+  // Run twice: overlapping matches such as "a v" need a second pass.
+  return text.replace(ONE_LETTER, '$1$2\u00A0').replace(ONE_LETTER, '$1$2\u00A0');
+}
+function typesetDeep<T>(value: T): T {
+  if (typeof value === 'string') return typeset(value) as T;
+  if (Array.isArray(value)) return value.map(typesetDeep) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, k === 'href' ? v : typesetDeep(v)]),
+    ) as T;
+  }
+  return value;
+}
+const typeset_cache = new Map<Locale, Content>();
+
 export function getContent(locale: Locale = 'cs'): Content {
-  return dictionaries[locale] ?? cs;
+  if (!typeset_cache.has(locale)) typeset_cache.set(locale, typesetDeep(dictionaries[locale] ?? cs));
+  return typeset_cache.get(locale)!;
 }

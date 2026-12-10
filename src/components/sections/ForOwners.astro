@@ -1,17 +1,26 @@
 ---
 import { Picture } from 'astro:assets';
 import Button from '../common/Button.astro';
-import SignatureElement from '../common/SignatureElement.astro';
 import { getContent } from '../../data/content';
 import portrait from '../../assets/images/portrait-owner-interior.jpg';
 const t = getContent('cs').owners;
 ---
-<section id="pro-majitele" class="owners surface-forest on-dark" aria-labelledby="owners-title" data-owners>
-  <div class="owners__echo" aria-hidden="true">
-    <SignatureElement echo={false} animate={false} class="owners__sig" />
-  </div>
-
+<section id="pro-majitele" class="owners surface-ivory" aria-labelledby="owners-title">
   <div class="owners__grid">
+    <figure class="owners__figure" data-curtain>
+      <div class="owners__frame">
+        <Picture
+          src={portrait}
+          alt={t.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[600, 900, 1200, 1500]}
+          sizes="(min-width: 64em) 42vw, 100vw"
+          class="owners__img"
+        />
+      </div>
+      <figcaption class="owners__caption">{t.imageCaption}</figcaption>
+    </figure>
+
     <div class="owners__copy">
       <h2 id="owners-title" class="t-display t-lines owners__title">
         {t.title.map((l) => <span>{l} </span>)}
@@ -26,56 +35,53 @@ const t = getContent('cs').owners;
       </div>
 
       <div class="owners__action">
-        <Button href={t.cta.href} variant="inverted" class="owners__cta">{t.cta.label}</Button>
+        <Button href={t.cta.href} variant="primary" class="owners__cta">{t.cta.label}</Button>
         <p class="owners__reassure">{t.reassurance}</p>
       </div>
     </div>
-
-    <figure class="owners__figure" data-curtain>
-      <div class="owners__frame">
-        <Picture
-          src={portrait}
-          alt={t.imageAlt}
-          formats={['avif', 'webp']}
-          widths={[600, 900, 1200, 1500]}
-          sizes="(min-width: 64em) 44vw, 100vw"
-          class="owners__img"
-        />
-      </div>
-      <figcaption class="owners__caption">{t.imageCaption}</figcaption>
-    </figure>
   </div>
 </section>
 
 <style>
-  .owners {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-  .owners__grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-  }
-  .owners__copy {
-    padding: var(--section-grand) var(--gutter) var(--section-regular);
-  }
-  .owners__title {
+  .owners { position: relative; }
+  .owners__grid { display: grid; }
+
+  .owners__figure { margin: 0; position: relative; }
+  .owners__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-stone); }
+  .owners__frame :global(picture), .owners__frame :global(img) { width: 100%; height: 100%; }
+  .owners__frame :global(img) { object-fit: cover; object-position: 54% 30%; }
+  .owners__caption {
+    position: absolute;
+    left: var(--space-m);
+    bottom: var(--space-s);
+    font-size: 0.75rem;
     color: var(--color-ivory);
+    padding: 0.15rem 0.45rem;
+    background: color-mix(in srgb, var(--color-forest) 72%, transparent);
+    border-radius: 2px;
+  }
+
+  .owners__copy { padding: var(--section-regular) var(--gutter); }
+  .owners__title {
+    color: var(--color-forest);
     /* Second visual peak of the page — one step below the hero claim. */
-    font-size: clamp(2.6rem, 1rem + 4.9vw, 6rem);
+    font-size: clamp(2.6rem, 1rem + 4.6vw, 5.75rem);
     line-height: 1;
   }
-  .owners__lead { margin-top: var(--space-xl); color: var(--color-ivory); opacity: 0.9; }
+  .owners__lead { margin-top: var(--space-xl); color: var(--color-ink); max-width: 32rem; }
 
-  .owners__questions { margin-top: var(--space-2xl); }
+  /* The questions owners bring with them — set as the voice of the reader. */
+  .owners__questions {
+    margin-top: var(--space-2xl);
+    padding-left: var(--space-l);
+    border-left: 1px solid color-mix(in srgb, var(--color-bronze) 55%, transparent);
+  }
   .owners__q {
     font-family: var(--font-serif);
     font-size: var(--fs-title);
     line-height: 1.25;
     letter-spacing: var(--tracking-title);
-    color: var(--color-sage);
+    color: var(--color-forest);
     max-width: 22em;
     text-wrap: balance;
   }
@@ -88,66 +94,39 @@ const t = getContent('cs').owners;
     gap: var(--space-m);
   }
   .owners__action :global(.owners__cta) { min-height: 3.5rem; padding-inline: 2rem; font-size: 1rem; }
-  .owners__reassure { color: var(--color-sage); font-size: 1rem; line-height: 1.6; max-width: 26rem; }
+  .owners__reassure { color: var(--color-slate); font-size: 1rem; line-height: 1.6; max-width: 26rem; }
 
-  .owners__figure { margin: 0; position: relative; }
-  .owners__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-forest-tone); }
-  .owners__frame :global(picture), .owners__frame :global(img) { width: 100%; height: 100%; }
-  .owners__frame :global(img) { object-fit: cover; object-position: 54% 30%; }
-  .owners__caption {
-    position: absolute;
-    left: var(--space-m);
-    bottom: var(--space-s);
-    font-size: 0.75rem;
-    color: var(--color-ivory);
-    text-shadow: none;
-    padding: 0.15rem 0.45rem;
-    background: color-mix(in srgb, var(--color-forest) 70%, transparent);
-    border-radius: 2px;
+  @media (min-width: 48em) {
+    .owners__frame { aspect-ratio: 5 / 4; }
+    .owners__frame :global(img) { object-position: 54% 24%; }
   }
-
-  /* Tonal symbol behind the copy — quiet link back to the hero. */
-  .owners__echo {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .owners__echo :global(.owners__sig) {
-    position: absolute;
-    width: 150%;
-    left: -55%;
-    bottom: -18%;
-  }
-  .owners__echo :global(.sig__fill) { background: var(--color-forest-tone); }
-  .owners__echo :global(.sig__image) { background: var(--color-forest-tone); }
-
   @media (min-width: 64em) {
+    /* Portrait 5/12 full height at the left edge; copy 7/12. */
     .owners__grid {
-      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
-      min-height: clamp(50rem, 100svh, 68rem);
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      min-height: clamp(46rem, 96svh, 64rem);
     }
+    .owners__figure { height: 100%; }
+    .owners__frame { aspect-ratio: auto; height: 100%; }
+    .owners__frame :global(img) { object-position: 54% 30%; }
     .owners__copy {
-      padding-left: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
-      padding-right: clamp(2rem, 5vw, 7rem);
+      padding-left: clamp(3rem, 1rem + 6vw, 9rem);
+      padding-right: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .owners__figure { height: 100%; }
-    .owners__frame { aspect-ratio: auto; height: 100%; }
-    .owners__echo :global(.owners__sig) { width: 64vw; left: -14vw; bottom: -30%; }
   }
 
   /* For Owners transition: the portrait rises as a curtain. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) [data-curtain] .owners__frame {
       clip-path: inset(100% 0 0 0);
-      transition: clip-path 1600ms var(--ease-reveal);
+      transition: clip-path 1300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     :global(.js) [data-curtain] .owners__frame :global(img) {
-      transform: scale(1.08);
-      transition: transform 2400ms var(--ease-out);
+      transform: scale(1.06);
+      transition: transform 1900ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     :global(.js) [data-curtain].is-revealed .owners__frame { clip-path: inset(0 0 0 0); }
     :global(.js) [data-curtain].is-revealed .owners__frame :global(img) { transform: none; }

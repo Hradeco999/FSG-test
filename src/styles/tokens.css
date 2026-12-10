@@ -79,6 +79,7 @@
   --color-on-primary-muted: var(--color-sage); /* 6.4:1 on Forest */
   --color-line: var(--color-bronze);           /* functional 1px rules, inputs */
   --color-error: #8a3a2a;                      /* 6.9:1 on Ivory; form errors only */
+  --color-error-on-dark: #f2b8a6;              /* 6.9:1 on Forest; form errors on the contact surface only */
   --color-focus: var(--color-bronze);
 
   /* --- Typography ------------------------------------------------------- */

@@ -5,10 +5,12 @@ import { site } from '../../data/site';
 const t = getContent('cs').contact;
 const f = t.form;
 ---
-<section id="kontakt" class="contact surface-ivory" aria-labelledby="contact-title">
+<section id="kontakt" class="contact surface-forest on-dark" aria-labelledby="contact-title">
   <div class="container grid contact__grid">
     <div class="contact__head">
-      <h2 id="contact-title" class="t-display contact__title">{t.title}</h2>
+      <h2 id="contact-title" class="t-display t-lines contact__title">
+        {t.title.map((l) => <span>{l} </span>)}
+      </h2>
       <p class="t-lead contact__lead">{t.lead}</p>
     </div>
 
@@ -64,7 +66,7 @@ const f = t.form;
       </div>
 
       <div class="form__foot">
-        <Button type="submit" variant="primary" class="form__submit">{f.submit}</Button>
+        <Button type="submit" variant="inverted" class="form__submit">{f.submit}</Button>
         <p class="t-caption form__privacy">{f.privacy}</p>
       </div>
     </form>
@@ -75,45 +77,46 @@ const f = t.form;
   .contact { padding-block: var(--section-grand) var(--section-regular); }
   .contact__grid { row-gap: var(--space-2xl); }
   .contact__head, .contact__form { grid-column: 1 / -1; }
-  .contact__title { color: var(--color-forest); max-width: 8em; }
-  .contact__lead { margin-top: var(--space-l); color: var(--color-slate); }
+  .contact__title { color: var(--color-ivory); }
+  .contact__lead { margin-top: var(--space-l); color: var(--color-sage); max-width: 28rem; }
 
   .form { display: grid; gap: var(--space-l); }
   .form__row--split { display: grid; gap: var(--space-l); }
   .field { display: grid; gap: 0.45rem; }
-  .field__label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--weight-semibold); color: var(--color-ink); }
-  .field__optional { font-weight: var(--weight-regular); color: var(--color-slate); }
+  .field__label { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--weight-semibold); color: var(--color-ivory); }
+  .field__optional { font-weight: var(--weight-regular); color: var(--color-sage); }
   .field__input {
     width: 100%;
     min-height: 3.5rem;
     padding: 0.9rem 1rem;
-    border: 1px solid var(--color-bronze);
+    border: 1px solid var(--color-sage);
     border-radius: var(--radius-control);
     background: transparent;
     font-size: 1.0625rem;
     line-height: 1.4;
-    color: var(--color-ink);
+    color: var(--color-ivory);
     transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
   }
-  .field__input:hover { background: color-mix(in srgb, var(--color-stone) 45%, transparent); }
-  .field__input:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 1px; border-color: var(--color-forest); }
+  .field__input:hover { background: var(--color-forest-tone); }
+  .field__input:focus-visible { outline: 2px solid var(--color-ivory); outline-offset: 1px; border-color: var(--color-ivory); background: var(--color-forest-tone); }
   .field__input--area { min-height: 9.5rem; resize: vertical; }
-  .field__input[aria-invalid='true'] { border-color: var(--color-error); border-width: 2px; padding: calc(0.9rem - 1px) calc(1rem - 1px); }
-  .field__hint { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-slate); }
-  .field__error { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-error); font-weight: var(--weight-medium); }
+  .field__input[aria-invalid='true'] { border-color: var(--color-error-on-dark); border-width: 2px; padding: calc(0.9rem - 1px) calc(1rem - 1px); }
+  .field__hint { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-sage); }
+  .field__error { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-error-on-dark); font-weight: var(--weight-medium); }
   .field__error:empty { display: none; }
 
   .form__status:empty { display: none; }
   .form__status {
     padding: var(--space-s) var(--space-m);
-    border-left: 2px solid var(--color-forest);
-    background: var(--color-stone);
+    border-left: 2px solid var(--color-ivory);
+    background: var(--color-forest-tone);
+    color: var(--color-ivory);
     font-size: 1rem;
   }
-  .form__status[data-state='error'] { border-left-color: var(--color-error); }
+  .form__status[data-state='error'] { border-left-color: var(--color-error-on-dark); }
 
   .form__foot { display: grid; gap: var(--space-s); justify-items: start; margin-top: var(--space-xs); }
-  .form__privacy { max-width: 24rem; }
+  .form__privacy { max-width: 24rem; color: var(--color-sage); }
 
   @media (min-width: 48em) {
     .form__row--split { grid-template-columns: 1fr 1fr; gap: var(--grid-gap); }

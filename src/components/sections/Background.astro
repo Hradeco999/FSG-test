@@ -2,7 +2,7 @@
 import { getContent } from '../../data/content';
 const t = getContent('cs').background;
 ---
-<section class="background surface-stone" aria-labelledby="background-title">
+<section class="background surface-forest on-dark" aria-labelledby="background-title">
   <div class="container background__inner">
     <div class="background__copy">
       <h2 id="background-title" class="t-headline background__title">{t.title}</h2>
@@ -14,7 +14,7 @@ const t = getContent('cs').background;
       ) : (
         <>
           <p class="background__name">{t.partnerName}</p>
-          <p class="t-caption">{t.partnerNote}</p>
+          <p class="background__note">{t.partnerNote}</p>
         </>
       )}
     </div>
@@ -22,28 +22,27 @@ const t = getContent('cs').background;
 </section>
 
 <style>
+  /* Compact institutional band: one line of reasoning, one name. */
   .background { padding-block: var(--section-compact); }
   .background__inner {
     display: grid;
     gap: var(--space-xl);
-    align-items: center;
+    align-items: end;
   }
-  .background__title { color: var(--color-forest); }
-  .background__text { margin-top: var(--space-s); color: var(--color-slate); max-width: 30rem; }
+  .background__title { color: var(--color-ivory); }
+  .background__text { margin-top: var(--space-s); color: var(--color-sage); max-width: 34rem; }
   .background__name {
     font-family: var(--font-serif);
-    font-size: var(--fs-title);
-    line-height: 1.1;
-    color: var(--color-ink);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-headline);
+    color: var(--color-ivory);
   }
-  .background__logo { max-width: 16rem; max-height: 5rem; }
+  .background__note { margin-top: var(--space-xs); font-size: var(--fs-caption); color: var(--color-sage); }
+  .background__logo { max-width: 18rem; max-height: 5rem; }
 
-  @media (min-width: 48em) {
-    .background__inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--grid-gap); }
-    .background__partner {
-      justify-self: end;
-      text-align: left;
-      padding-left: var(--space-xl);
-    }
+  @media (min-width: 64em) {
+    .background__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--grid-gap); }
+    .background__partner { justify-self: start; padding-left: var(--space-xl); }
   }
 </style>

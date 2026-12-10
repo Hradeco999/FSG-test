@@ -8,8 +8,8 @@ const t = getContent('cs').hero;
 <section class="hero surface-forest on-dark" aria-labelledby="hero-title" data-hero>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="t-monument t-lines hero__title" aria-label={t.titleText}>
-        {t.title.map((line) => <span aria-hidden="true">{line} </span>)}
+      <h1 id="hero-title" class="t-monument t-lines hero__title">
+        {t.title.map((line) => <span>{line} </span>)}
       </h1>
       <div class="hero__foot">
         <p class="t-lead hero__lead">{t.lead}</p>

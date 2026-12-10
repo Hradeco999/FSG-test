@@ -5,7 +5,6 @@
  * regions and URLs are transparent placeholders until the client supplies them.
  * To add a company, append an object; the gallery adapts to any count.
  */
-export type CompanyTone = 'forest' | 'stone' | 'sage';
 
 export interface Company {
   id: string;
@@ -19,8 +18,6 @@ export interface Company {
   region: string | null;
   /** Company's own website. Rendered as a link only when present. */
   url: string | null;
-  /** Plate colour; must respect the company's own identity once known. */
-  tone: CompanyTone;
   /** Marks unconfirmed data so the UI can label it honestly. */
   placeholder: boolean;
 }
@@ -33,7 +30,6 @@ export const companies: Company[] = [
     description: 'Krátkou charakteristiku společnosti, její historii a zaměření doplní klient.',
     region: null,
     url: null,
-    tone: 'forest',
     placeholder: true,
   },
   {
@@ -43,7 +39,6 @@ export const companies: Company[] = [
     description: 'Krátkou charakteristiku společnosti, její historii a zaměření doplní klient.',
     region: null,
     url: null,
-    tone: 'stone',
     placeholder: true,
   },
   {
@@ -53,7 +48,6 @@ export const companies: Company[] = [
     description: 'Krátkou charakteristiku společnosti, její historii a zaměření doplní klient.',
     region: null,
     url: null,
-    tone: 'sage',
     placeholder: true,
   },
 ];

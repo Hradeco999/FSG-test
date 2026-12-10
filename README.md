@@ -69,7 +69,17 @@ Formulář `kontakt` má `data-netlify="true"` a honeypot `company-website`. Net
 - Bez JavaScriptu formulář odešle nativně a Netlify přesměruje na `/dekujeme/`.
 - Před spuštěním doplňte informaci o zpracování osobních údajů (viz CONTENT-REVIEW.md).
 
-## Výsledky testů (10. 12. 2026, lokální produkční build)
+## Výsledky testů po refinementu (10. 12. 2026, lokální produkční build, Chrome přes Playwright)
+
+- `astro build` bez chyb; 0 chyb konzole a 0 chybných požadavků na 320 / 375 / 390 / 430 / 768 / 1024 / 1280 / 1440 / 1920 px; horizontální overflow 0 px na všech šířkách i při zoomu 200 %.
+- Bez JavaScriptu: H1 i fotografie viditelné (žádné skryté reveal stavy).
+- Kotvy: sekce začínají přesně pod sticky headerem (překryv 0 px).
+- Mobilní menu: focus trap, Esc, zámek scrollu; formulář: 3 inline chyby + souhrn, fokus na první chybné pole (na tmavé ploše ověřen kontrast chyb 6,9 : 1).
+- Kontrast textů (vlastní měření): nejnižší hodnota 4,68 : 1 (popisek „Logo a údaje doplníme“), běžný sekundární text 5,4–5,7 : 1.
+- Nadpisy: 1× H1, H2/H3 bez přeskoků; landmarky header / nav / main / footer.
+- **Neověřeno:** Safari/WebKit a Firefox (prohlížeče nejsou nainstalované, stahování ~ stovek MB nebylo možné kvůli místu na disku); Lighthouse/axe po refinementu znovu neměřeny; odeslání Netlify formuláře (živý test bez souhlasu neprovádím).
+
+## Výsledky testů (10. 12. 2026, první verze)
 
 - `astro build` — bez chyb a varování, 2 stránky.
 - Konzole — 0 chyb na 1920 / 1440 / 1280 / 1024 / 768 / 390 / 320 px.

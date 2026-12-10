@@ -12,7 +12,7 @@ const t = getContent('cs').companies;
 
     <ul role="list" class="companies__list">
       {companies.map((c) => (
-        <li class:list={['company', `company--${c.tone}`]}>
+        <li class="company">
           <div class="company__plate">
             {c.logo ? (
               <img src={c.logo} alt={c.name} class="company__logo" loading="lazy" />
@@ -48,23 +48,25 @@ const t = getContent('cs').companies;
     display: grid;
     gap: var(--space-xl);
   }
+  /* Logo field: one calm Stone surface for every brand, so logos of different proportions
+     are balanced by the field, not by invented brand colours. */
   .company__plate {
     position: relative;
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     padding: var(--space-xl);
     overflow: hidden;
+    background: var(--color-stone);
+    color: var(--color-forest);
   }
-  .company--forest .company__plate { background: var(--color-forest); color: var(--color-ivory); }
-  .company--stone .company__plate { background: var(--color-stone); color: var(--color-forest); }
-  .company--sage .company__plate { background: var(--color-sage); color: var(--color-forest); }
 
   .company__wordmark {
     font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    font-size: clamp(1.375rem, 0.9rem + 1.4vw, 2.5rem);
     letter-spacing: var(--tracking-headline);
     line-height: 1;
+    white-space: nowrap;
   }
   .company__logo { max-width: 62%; max-height: 38%; object-fit: contain; }
   .company__note {
@@ -72,6 +74,7 @@ const t = getContent('cs').companies;
     left: var(--space-m);
     bottom: var(--space-s);
     font-size: 0.8125rem;
+    color: var(--color-slate);
   }
   .company__info { padding-top: var(--space-m); max-width: 26rem; }
   .company__name { color: var(--color-ink); }
@@ -87,10 +90,10 @@ const t = getContent('cs').companies;
     }
     .companies__lead { justify-self: end; max-width: 24rem; }
     .companies__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
-    .company__plate { aspect-ratio: 4 / 5; }
+    .company__plate { aspect-ratio: 1 / 1; }
   }
   @media (min-width: 64em) {
     /* Middle plate drops: reads as a portfolio spread, not a card row. */
-    .company:nth-child(3n + 2) { margin-top: var(--space-2xl); }
+    .company:nth-child(3n + 2) { margin-top: var(--space-xl); }
   }
 </style>

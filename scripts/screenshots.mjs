@@ -31,6 +31,8 @@ for (const s of shots) {
     // trigger all reveals before full-page capture
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
     await page.evaluate(() => document.querySelectorAll('[data-reveal],[data-curtain]').forEach((e) => e.classList.add('is-revealed')) || document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }));
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(400);
     await page.waitForTimeout(2600);
     await page.screenshot({ path: `${out}/${tag}-${s.name}-full.png`, fullPage: true });
   }

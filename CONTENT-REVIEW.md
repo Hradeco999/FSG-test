@@ -35,6 +35,18 @@ Všechny texty jsou v `src/data/content.ts`.
 | Formulář — GDPR věta | „Vaše údaje použijeme pouze k tomu, abychom vám odpověděli.“ | P | Právní revize, doplnit odkaz na zásady |
 | Patička | claim, navigace, placeholder právních údajů | K | G2, G3, G5 |
 
+## Změny copy — refinement 10. 12. 2026 (ke kontrole)
+
+| Místo | Dříve | Nyní |
+|---|---|---|
+| Všechny nadpisy H2 | končily tečkou | bez tečky (claim beze změny) |
+| Vize, 2. odstavec | „FSG vzniká, aby na tuto otázku nabídla klidnou odpověď: skupinu, která bude za deset let stejně čitelná jako dnes. S jasnými hodnotami…“ | „FSG vzniká jako odpověď na tuto otázku: skupina s jasnými hodnotami a odpovědným vedením, která si váží práce předchozích generací.“ (odstraněna duplicita časového horizontu) |
+| Výhody — Klid pro další roky | „…které jedna firma nese sama.“ | „…které by jedna firma nesla sama.“ |
+| Kontakt — perex | „…domluvíme si osobní setkání nebo telefonát v termínu, který vám bude vyhovovat.“ | „…domluvíme osobní setkání nebo telefonát v termínu, který vám vyhovuje.“ |
+| Celý web | — | nezlomitelné mezery za jednopísmennými předložkami a spojkami |
+
+Význam žádného textu se nezměnil; nebyly přidány žádné nové sliby ani fakta.
+
 ## Copywriting — zásady použité v pracovních textech
 
 - Bez klišé („jsme více než…“, „v dnešním dynamickém světě…“).
